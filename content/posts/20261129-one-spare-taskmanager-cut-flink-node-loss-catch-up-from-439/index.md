@@ -50,6 +50,8 @@ On Ververica Platform 3.1.4 (VERA engine) in application mode, `slotmanager.redu
 
 Now the job has 3 TaskManagers, two active and one spare. After the same node delete, all 12 partitions still stop at once, but Flink uses the spare instead of waiting for a new node. Output came back 13 s to 20 s after the delete and the job caught up in 29 s in my rerun with new-record latency measured.
 
+![Flink with one spare TaskManager against none: caught up after 29 s instead of 439 s](c3-flink-spare.png)
+
 One detail cost me a run. My first attempt was invalid because the spare was still pulling its image at the moment of the kill. The driver script now waits until all expected worker pods are Running and ready, and checks again right before the delete. A spare that is not ready is not a spare.
 
 ## Step 3: Shorten the checkpoint interval
@@ -76,6 +78,10 @@ Flink, 1 spare, cp 30 s     27 s        0.36 M     4.2x
 I ran the same logic in Kafka Streams 4.3.2 with 3 instances, a RocksDB store and at-least-once. With defaults (no standby) the lost instance stopped 6 of 12 partitions, and the group waited for the 45 s session timeout before the rebalance. It caught up in 62 s. With one standby replica and a session timeout of 10 s, 4 of 12 partitions stopped and it caught up in 28 s, with no replayed records.
 
 The two engines fail differently. Flink restarts the whole job, so all 12 partitions stop, but the spare makes that restart fast. Kafka Streams stops only the partitions of the lost instance, but waits for the session timeout. With the settings above, the recovery times are close: 27 s and 29 s for Flink, 28 s for Kafka Streams with a standby and a short timeout.
+
+![Output rate after one node is deleted, Kafka Streams and Flink side by side](c1-output-rate.png)
+
+![Time until the job caught up, per setup](c2-caught-up.png)
 
 ## Limits of this test
 
