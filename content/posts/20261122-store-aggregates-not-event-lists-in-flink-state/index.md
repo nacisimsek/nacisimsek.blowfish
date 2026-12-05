@@ -56,6 +56,8 @@ The demo is a small regulatory monitoring system with synthetic data:
 - Each job runs **twice on the same input**: a naive profile and an optimized profile.
 - The rules cover nine regulatory needs from seven EU laws: AMLR, Instant Payments, MAR, CRR, MiFIR, EMIR and DORA.
 
+![Diagram: bank events go into one key of Flink keyed state. The naive side keeps every event in a growing list and rescans it on every event. The optimized side keeps only the answer: day buckets, count, mean and M2, and one timer. Both produce the same alerts, and the optimized state is 12.7 times smaller.](background.png)
+
 Here is the full map of what each profile keeps. The rest of the article goes through the rows one by one.
 
 | Use case (law) | Naive keeps | Optimized keeps |
