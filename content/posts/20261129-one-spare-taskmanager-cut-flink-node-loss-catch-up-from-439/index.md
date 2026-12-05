@@ -4,7 +4,7 @@ summary: "I deleted a Kubernetes node under a running Flink job at 50,000 rec/s.
 description: "I deleted a Kubernetes node under a running Flink job at 50,000 rec/s. Without a spare TaskManager the job caught up in 439 s, with one spare in 29 s, and with a 30 s checkpoint in 27 s."
 categories: ["Flink", "Kubernetes", "Streaming"]
 tags: ["benchmark", "flink", "checkpoint", "kubernetes", "recovery", "kafka-streams"]
-date: 2026-11-29
+date: 2026-12-05
 draft: false
 showauthor: false
 authors:
