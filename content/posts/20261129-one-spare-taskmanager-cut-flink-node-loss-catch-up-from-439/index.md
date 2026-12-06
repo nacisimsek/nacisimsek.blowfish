@@ -463,7 +463,7 @@ Ververica: Delivery Assurance for mission-critical real-time data. Built by the 
 A node will fail one day. What matters is that the job is back in time, and that the catch-up does not overload the systems behind it. That is the kind of question this lab answers, and the kind of work Ververica does with teams every day:
 
 - **[Ververica Platform](https://www.ververica.com/product/ververica-platform)**: one deployment holds the SQL, the resources and the Flink configuration, including the spare TaskManager and the checkpoint settings from this post. Use the console or the REST API, as in step 4.
-- **[Deployment options](https://www.ververica.com/product/deployment)**: run it [self-managed](https://www.ververica.com/product/deployment/self-managed), in your own cloud account with [Bring Your Own Cloud](https://www.ververica.com/product/deployment/byoc), or as a [managed service](https://www.ververica.com/deployment/managed-service).
+- **[Deployment options](https://www.ververica.com/product/deployment)**: run it [self-managed](https://www.ververica.com/product/deployment/self-managed) on your own infrastructure, or in your own cloud account with [Bring Your Own Cloud (BYOC)](https://www.ververica.com/product/deployment/byoc).
 - **[VERA](https://www.ververica.com/product/vera)**: the engine behind Ververica Platform, used for the Flink runs in this lab.
 - **[Professional services](https://www.ververica.com/product/professional-services)**: help to test and tune recovery for your own jobs, from failure tests like this one to checkpoint and replay budgets.
 - **Zero distance**: the people who built the engine are the people who answer.
