@@ -34,7 +34,7 @@ In this article, we will walk through six state patterns from that demo, each wi
 - **Results**: bytes per keyed state, busy time, checkpoints and latency
 - **Inspect your own state** with the State Processor API
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 
@@ -426,7 +426,7 @@ CEP keeps a partial match only until `within()` ends it. In the measured run, th
 
 {{< /alert >}}
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Info:**
 

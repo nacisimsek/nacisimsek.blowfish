@@ -29,7 +29,7 @@ In this article, we will run Elasticsearch and Kibana 7.17.0 on Docker, clean a 
 - **Kibana Lens**: a line chart of the sales per hour for a dashboard
 - **PySpark option**: the Elasticsearch connector for Spark
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

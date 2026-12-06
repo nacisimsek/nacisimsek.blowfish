@@ -33,7 +33,7 @@ In this article, we will build that lab step by step, break a node under a runni
 - The results with charts, and how Kafka Streams compares
 - Production settings to start with
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 
@@ -85,7 +85,7 @@ drain time = backlog / (maximum throughput - input rate)
 | Nodes | a Karpenter node pool with on-demand m5, m6i, m6a and m7i xlarge instances, one worker per node |
 | Measurement | a checker pod outside the engine reads the output topic and the input end offsets every second |
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Info:**
 

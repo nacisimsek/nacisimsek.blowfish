@@ -29,7 +29,7 @@ In this article, we will look at how the robot works, then go through the three 
 - **Fix 3**: raise EBS gp3 IOPS online with a `VolumeAttributesClass`
 - **Results** before and after, and a checklist for your own lab
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

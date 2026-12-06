@@ -28,7 +28,7 @@ This comprehensive guide will cover everything from basic topic creation to adva
 - **Advanced Configuration**: Retention policies and performance tuning
 - **Message Ordering**: Understanding ordering guarantees and challenges
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

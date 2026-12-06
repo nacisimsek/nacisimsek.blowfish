@@ -29,7 +29,7 @@ This is the job of a workflow orchestrator. In this article, we will build a fir
 - **Three details worth fixing**: the logical date, a missing file, and the credentials
 - **Testing**: list, test and trigger the DAG, then check the bucket
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

@@ -30,7 +30,7 @@ In the [previous article](../20240609-spark-json-process/), we flattened nested 
 - **Testing and writing**: the console sink, the Kafka sink and the checkpoint
 - **Going further**: output modes, triggers, windows and watermarks
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

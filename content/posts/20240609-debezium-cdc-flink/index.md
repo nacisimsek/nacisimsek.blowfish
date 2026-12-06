@@ -29,7 +29,7 @@ In this article, we will build a complete CDC pipeline on Docker Compose: Postgr
 - **Spark Structured Streaming**: parse the change events and write them to MinIO
 - **Flink**: the same pipeline as a PyFlink Table API job
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

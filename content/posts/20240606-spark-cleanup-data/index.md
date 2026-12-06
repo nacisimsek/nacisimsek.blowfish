@@ -29,7 +29,7 @@ In the [previous article](../20240605-spark-deploy/), we deployed Spark locally,
 - **Two cleaning rules compared**: keep spaces, or remove everything that is not a letter or a digit
 - **Closing the gaps**: integer IDs, a cast date column and a final pipeline
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

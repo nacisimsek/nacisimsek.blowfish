@@ -26,7 +26,7 @@ In this article, we will deploy Spark in three ways: a local install on a Mac, a
 - **Spark on YARN**: a short pointer to the Hadoop cluster we already have
 - **Spark on Kubernetes**: container images, `spark-submit` in client mode and the BouncyCastle fix
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

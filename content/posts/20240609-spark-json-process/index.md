@@ -29,7 +29,7 @@ In the [previous article](../20240609-spark-optimization/), we made Spark jobs f
 - **Checking the result**: all 4803 movies must still be there
 - **A shorter version**: `explode_outer` and one reusable function
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

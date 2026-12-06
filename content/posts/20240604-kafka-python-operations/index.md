@@ -26,7 +26,7 @@ This comprehensive guide will show you how to build robust Kafka producers and c
 - **Real-world Examples**: Turkish regions dataset and customer churn analysis
 - **Advanced Patterns**: Callbacks, serialization, and monitoring
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 

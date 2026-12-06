@@ -35,9 +35,9 @@ layoutBackgroundHeaderSpace: false
         </thead>
         <tbody>
             <tr>
-                <td><img class="customEntitityLogo" src="ververica.jpg"/></td>
+                <td><img class="customEntitityLogo" src="ververica.png"/></td>
                 <td><a href="https://www.ververica.com/" target="_blank">Ververica</a></td>
-                <td>Senior Customer Success Technical Manager</td>
+                <td>Principal Solutions Engineer</td>
                 <td> Present</br> Oct 2023</td>
                 <td> Düsseldorf, DE</td>
             </tr>
