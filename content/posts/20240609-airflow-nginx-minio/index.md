@@ -149,7 +149,7 @@ The Airflow containers cannot use `localhost` to reach nginx, because inside a c
 ipconfig getifaddr en0
 ```
 
-In my setup, the host had the address `192.168.0.12`, so the base URL for the DAG was `http://192.168.0.12:8081/data`.
+Inside the Airflow containers, `localhost` is the container itself, so the DAG must use the LAN address of the host that runs nginx. It is shown here as `<host-ip>`, so the base URL for the DAG is `http://<host-ip>:8081/data`.
 
 {{< alert icon="lightbulb" cardColor="#ffb3fd" iconColor="#0f172a" textColor="#0f172a" >}}
 
@@ -395,7 +395,7 @@ MINIO_SECRET_KEY = 'minioadmin123'  # Change to your secret key
 BUCKET_NAME = 'raw-data'
 
 # NGINX server details
-NGINX_URL = 'http://192.168.0.12:8081/data'
+NGINX_URL = 'http://<host-ip>:8081/data'
 
 def download_and_upload_to_minio(ds, **kwargs):
     # Determine file name based on execution date
@@ -573,7 +573,7 @@ from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from minio import Minio
 
-NGINX_URL = "http://192.168.0.12:8081/data"
+NGINX_URL = "http://<host-ip>:8081/data"
 BUCKET_NAME = "raw-data"
 
 
@@ -653,7 +653,7 @@ docker exec -it airflow-scheduler airflow dags test nginx_to_minio 2024-06-09T16
 With the logical date 16:00, the first version takes hour 16 minus 1, so it requests `hour_15_supermarket_sales.csv` and uploads it as `raw-data/supermarket_sales/2024-06-09/hour_15_supermarket_sales.csv`. In the log, look for the line that starts with `Uploaded`. If you see `No data for ...` instead, check the URL with `curl` from inside the container:
 
 ```bash
-docker exec -it airflow-scheduler curl -I http://192.168.0.12:8081/data/hour_15_supermarket_sales.csv
+docker exec -it airflow-scheduler curl -I http://<host-ip>:8081/data/hour_15_supermarket_sales.csv
 ```
 
 {{< alert icon="lightbulb" cardColor="#ffb3fd" iconColor="#0f172a" textColor="#0f172a" >}}
