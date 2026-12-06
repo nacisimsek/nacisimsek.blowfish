@@ -745,7 +745,7 @@ None of this needed a new Flink feature. `MapState`, a POJO in `ValueState`, bro
 
 Ververica: Delivery Assurance for mission-critical real-time data. Built by the original creators of Apache Flink®. In this story, that shows up in a few concrete ways:
 
-- **One JAR, many profiles**: on [Ververica Platform](https://www.ververica.com/product), each profile was its own deployment with its own Flink configuration, and `LATEST_STATE` restores made stops and restarts a non-event. The platform runs [self-managed, in your own cloud (BYOC) or as a managed service](https://www.ververica.com/product/deployment).
+- **One JAR, many profiles**: on [Ververica Platform](https://www.ververica.com/product), each profile was its own deployment with its own Flink configuration, and `LATEST_STATE` restores made stops and restarts a non-event. The platform runs [self-managed, or in your own cloud account with Bring Your Own Cloud (BYOC)](https://www.ververica.com/product/deployment).
 - **Patterns beyond open source Flink 1.20**: CEP patterns that change at run time are available as [Dynamic Flink CEP](https://docs.ververica.com/docs/byoc/user-guides/developer-guide/cep/flink-cep) on Ververica's engine.
 - **A second pair of eyes on your state**: [Ververica Professional Services](https://www.ververica.com/product/professional-services) offers Flink job code reviews, health checks and performance tuning by the engineers who built Flink.
 - **Training for your team**: the [Ververica Academy](https://www.ververica.com/academy) teaches stream processing with Flink.

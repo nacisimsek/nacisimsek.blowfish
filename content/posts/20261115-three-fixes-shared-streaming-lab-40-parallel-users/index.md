@@ -399,7 +399,7 @@ The three fixes were all in the shared services around Flink: a dashboard databa
 Ververica: Delivery Assurance for mission-critical real-time data. Built by the original creators of Apache Flink®.
 
 - **Hands-on labs**: Ververica runs [X-Stream Labs](https://www.ververica.com/events/x-stream-lab), hands-on workshops where you build a streaming application from ingestion to output on a live Ververica Platform environment, with Ververica engineers in the room.
-- **One platform for many teams**: in this lab, one shared [Ververica Platform](https://www.ververica.com/product) served every seat with its own namespace and its own OIDC login, and the platform REST API let a robot rehearse the full room. The platform runs [self-managed, in your own cloud (BYOC) or as a managed service](https://www.ververica.com/product/deployment).
+- **One platform for many teams**: in this lab, one shared [Ververica Platform](https://www.ververica.com/product) served every seat with its own namespace and its own OIDC login, and the platform REST API let a robot rehearse the full room. The platform runs [self-managed, or in your own cloud account with Bring Your Own Cloud (BYOC)](https://www.ververica.com/product/deployment).
 - **Flink at scale**: [Ververica Professional Services](https://www.ververica.com/product/professional-services) offers architecture design reviews, health checks and performance tuning by the engineers who built Flink.
 - **Training**: the [Ververica Academy](https://www.ververica.com/academy) teaches stream processing with Flink for your whole team.
 
