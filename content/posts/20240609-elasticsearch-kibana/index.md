@@ -677,6 +677,6 @@ In the [next article](../20240609-debezium-cdc-flink/), we will capture every ch
 - [Apache Airflow Introduction: An Hourly Pipeline from Nginx to MinIO](../20240609-airflow-nginx-minio/)
 - [Spark DataFrame Operations on a Multi-Table Retail Dataset](../20240607-spark-dataframe/)
 - [Deploy a Spark Cluster: Local, Docker and Kubernetes](../20240605-spark-deploy/)
-- [Change Data Capture (CDC) Pipeline Implementation](../20240609-debezium-cdc-flink/)
+- [Change Data Capture (CDC) Pipeline with Debezium, Kafka, Spark and Flink](../20240609-debezium-cdc-flink/)
 
 If you have questions about Elasticsearch mappings or Kibana dashboards, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).

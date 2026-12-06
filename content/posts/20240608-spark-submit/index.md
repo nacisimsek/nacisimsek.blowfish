@@ -375,14 +375,14 @@ The job works on a laptop. Before we send the same code to a cluster, three deta
 
 `get_spark_session` adds `spark.` to every dictionary key. That builds the right key for `master`, but not for the others. Spark does not complain about a key it does not know: it stores it and ignores it.
 
-| Dictionary key | Key that the loop sets | What Spark expects | Applied? |
-|---|---|---|---|
-| `master` | `spark.master` | `spark.master` | ✅ |
-| `appName` | `spark.appName` | `spark.app.name`, or `builder.appName()` | ❌ |
-| `hive_support` | `spark.hive_support` | `builder.enableHiveSupport()` | ❌ |
-| `executor_memory` | `spark.executor_memory` | `spark.executor.memory` | ❌ |
-| `executor_cores` | `spark.executor_cores` | `spark.executor.cores` | ❌ |
-| `executor_instances` | `spark.executor_instances` | `spark.executor.instances` | ❌ |
+| Dictionary key (the loop adds `spark.`) | What Spark expects | Applied? |
+|---|---|---|
+| `master` | `spark.master` | ✅ |
+| `appName` | `spark.app.name`, or `builder.appName()` | ❌ |
+| `hive_support` | `builder.enableHiveSupport()` | ❌ |
+| `executor_memory` | `spark.executor.memory` | ❌ |
+| `executor_cores` | `spark.executor.cores` | ❌ |
+| `executor_instances` | `spark.executor.instances` | ❌ |
 
 So with this dictionary, the application does not get the name "Clean Transactions", and Hive support is not enabled. In local mode, the executor settings do not matter anyway: `local[*]` runs one executor inside the driver process with one thread per core.
 
@@ -597,7 +597,7 @@ Now that our code runs as an application, the next question is how fast it runs.
 - [Deploy a Spark Cluster: Local, Docker and Kubernetes](../20240605-spark-deploy/)
 - [Clean Up Dirty Data with PySpark](../20240606-spark-cleanup-data/)
 - [Spark DataFrame Operations on a Multi-Table Retail Dataset](../20240607-spark-dataframe/)
-- [Optimizing Spark Applications](../20240609-spark-optimization/)
+- [Optimizing Spark Applications: Joins, Caching, Partitions and AQE](../20240609-spark-optimization/)
 - [Hive Setup and Operations](../20240601-hive/)
 
 If you have questions about packaging or submitting Spark applications, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).

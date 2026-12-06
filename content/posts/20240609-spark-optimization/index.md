@@ -874,7 +874,7 @@ So far, our input data had flat columns. Real data often arrives as JSON with ne
 - [Deploy a Spark Cluster: Local, Docker and Kubernetes](../20240605-spark-deploy/)
 - [Spark DataFrame Operations on a Multi-Table Retail Dataset](../20240607-spark-dataframe/)
 - [Submitting a PySpark Application with spark-submit](../20240608-spark-submit/)
-- [Processing Complex Nested JSON File with Spark](../20240609-spark-json-process/)
+- [Processing Complex Nested JSON with Spark](../20240609-spark-json-process/)
 - [Hive Partitioning and Bucketing](../20240601-hive-partitioning/)
 
 If you have questions about tuning your Spark jobs, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).

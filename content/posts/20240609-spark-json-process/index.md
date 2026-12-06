@@ -497,6 +497,6 @@ So far, all our data was at rest in files and databases. In the [next article](.
 - [Clean Up Dirty Data with PySpark](../20240606-spark-cleanup-data/)
 - [Spark DataFrame Operations on a Multi-Table Retail Dataset](../20240607-spark-dataframe/)
 - [Optimizing Spark Applications: Joins, Caching, Partitions and AQE](../20240609-spark-optimization/)
-- [Spark Streaming Hands On from/to Kafka](../20240609-spark-streaming/)
+- [Spark Structured Streaming Hands On: From Kafka to Kafka](../20240609-spark-streaming/)
 
 If you have questions about processing nested data with Spark, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).

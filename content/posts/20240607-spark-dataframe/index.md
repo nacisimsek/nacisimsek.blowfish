@@ -707,8 +707,8 @@ So far, we ran all our code in a notebook. In the [next article](../20240608-spa
 
 - [Deploy a Spark Cluster: Local, Docker and Kubernetes](../20240605-spark-deploy/)
 - [Clean Up Dirty Data with PySpark](../20240606-spark-cleanup-data/)
-- [Submitting Spark Application](../20240608-spark-submit/)
-- [Optimizing Spark Applications](../20240609-spark-optimization/)
-- [Processing Complex Nested JSON File with Spark](../20240609-spark-json-process/)
+- [Submitting a PySpark Application with spark-submit](../20240608-spark-submit/)
+- [Optimizing Spark Applications: Joins, Caching, Partitions and AQE](../20240609-spark-optimization/)
+- [Processing Complex Nested JSON with Spark](../20240609-spark-json-process/)
 
 If you have questions about Spark DataFrames or joins, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).

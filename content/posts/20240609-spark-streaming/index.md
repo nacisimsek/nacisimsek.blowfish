@@ -709,7 +709,7 @@ So far, we started every job by hand. In the [next article](../20240609-airflow-
 - [Kafka Python Operations and Data Streaming](../20240604-kafka-python-operations/)
 - [Deploy a Spark Cluster: Local, Docker and Kubernetes](../20240605-spark-deploy/)
 - [Processing Complex Nested JSON with Spark](../20240609-spark-json-process/)
-- [Airflow Introduction Pipeline](../20240609-airflow-nginx-minio/)
-- [Change Data Capture (CDC) Pipeline Implementation](../20240609-debezium-cdc-flink/)
+- [Apache Airflow Introduction: An Hourly Pipeline from Nginx to MinIO](../20240609-airflow-nginx-minio/)
+- [Change Data Capture (CDC) Pipeline with Debezium, Kafka, Spark and Flink](../20240609-debezium-cdc-flink/)
 
 If you have questions about streaming with Spark and Kafka, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).

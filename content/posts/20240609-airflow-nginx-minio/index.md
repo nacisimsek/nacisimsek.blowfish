@@ -513,11 +513,13 @@ The DAG above works, and it is a good first version. Before such a DAG runs ever
 
 The function takes `execution_date.hour - 1`, with the idea that each run picks the file of the previous hour. That is true for a manual trigger, but not for a scheduled run, because the logical date of a scheduled run is already the start of the hour that just ended:
 
-| Run | Logical date | `data_interval_start` | `execution_date.hour - 1` picks | `data_interval_start.hour` picks |
+| Run | Logical date | Interval start | Old code picks | New code picks |
 |---|---|---|---|---|
-| Scheduled run for 15:00 to 16:00, starts after 16:00 | 15:00 | 15:00 | hour 14 | hour 15 |
-| Manual trigger at 16:20 | 16:20 | 15:20 | hour 15 | hour 15 |
-| Scheduled run for 00:00 to 01:00 | 00:00 | 00:00 | hour `-1` | hour 00 |
+| Scheduled, 15:00 to 16:00 (starts after 16:00) | 15:00 | 15:00 | hour 14 | hour 15 |
+| Manual, at 16:20 | 16:20 | 15:20 | hour 15 | hour 15 |
+| Scheduled, 00:00 to 01:00 | 00:00 | 00:00 | hour `-1` | hour 00 |
+
+The old code uses `execution_date.hour - 1`, and the new code uses `data_interval_start.hour`.
 
 So a scheduled run picks a file one hour older than the interval it belongs to, and the run right after midnight asks for `hour_-1_supermarket_sales.csv`, which never exists. In Airflow 2.7, the run context also has `data_interval_start`. For an hourly `timedelta` schedule, a manual run gets an interval that ends at the trigger time and starts one hour earlier, so `data_interval_start.hour` picks the previous hour in both cases. It also returns 23 for the last hour of the day instead of a negative number.
 
@@ -727,13 +729,13 @@ We built a first scheduled pipeline with Apache Airflow:
 - ✅ **Robustness**: a skipped task for missing files, a timeout, and keys in Airflow Variables
 - ✅ **Operations**: list, test, unpause and trigger from the CLI, and follow runs and logs in the UI
 
-The files now land in object storage, ready for the next step. In the [next article](../20240609-elasticsearch-kibana/), we will use PySpark to index data in Elasticsearch and build a dashboard on it in Kibana.
+The files now land in object storage, ready for the next step. In the [next article](../20240609-elasticsearch-kibana/), we will index data in Elasticsearch with Python and build a dashboard on it in Kibana.
 
 ## 📚 Related Articles
 
 - [Deploy a Spark Cluster: Local, Docker and Kubernetes](../20240605-spark-deploy/)
 - [Spark Structured Streaming Hands On: From Kafka to Kafka](../20240609-spark-streaming/)
-- [Elasticsearch Indexing and Kibana Dashboard with PySpark](../20240609-elasticsearch-kibana/)
-- [Change Data Capture (CDC) Pipeline Implementation](../20240609-debezium-cdc-flink/)
+- [Elasticsearch Indexing and Kibana Dashboard with Python](../20240609-elasticsearch-kibana/)
+- [Change Data Capture (CDC) Pipeline with Debezium, Kafka, Spark and Flink](../20240609-debezium-cdc-flink/)
 
 If you have questions about scheduling data pipelines with Airflow, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).

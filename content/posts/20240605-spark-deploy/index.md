@@ -41,12 +41,14 @@ In this article, we will deploy Spark in three ways: a local install on a Mac, a
 
 Every Spark application has one **driver** (it plans the work) and one or more **executors** (they do the work). A **cluster manager** starts the executors. The `--master` value tells Spark which cluster manager to use.
 
-| Mode | Master URL | Where the driver runs | Good for |
-|---|---|---|---|
-| Local | `local[*]` | Inside your Python process | Learning, notebooks, small files |
-| Standalone | `spark://spark-master:7077` | The `spark-client` container (client mode) | Multi-node behavior on one machine |
-| YARN | `yarn` | The Hadoop master node (client mode) | Existing Hadoop clusters |
-| Kubernetes | `k8s://https://127.0.0.1:6443` | Your laptop in client mode, a pod in cluster mode | Container platforms |
+| Mode | Master URL | Where the driver runs |
+|---|---|---|
+| Local | `local[*]` | Inside your Python process |
+| Standalone | `spark://spark-master:7077` | The `spark-client` container (client mode) |
+| YARN | `yarn` | The Hadoop master node (client mode) |
+| Kubernetes | `k8s://https://127.0.0.1:6443` | Your laptop (client mode) or a pod (cluster mode) |
+
+The table at the [end of this article](#-which-option-should-you-use) compares what each option is good for.
 
 {{< alert icon="edit" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
@@ -310,8 +312,8 @@ spark.sql.files.ignoreMissingFiles=true
 
 - **spark.eventLog.enabled / spark.eventLog.dir**: write application events so the History Server can show finished jobs
 - **spark.hadoop.fs.s3a.endpoint**: send all `s3a://` reads and writes to the MinIO container
-- **spark.hadoop.fs.s3a.path.style.access**: MinIO uses path-style URLs (`http://minio:9000/bucket/key`)
-- **spark.sql.sources.partitionOverwriteMode=dynamic**: overwrite only the partitions that a write touches
+- **Path-style access** (`fs.s3a.path.style.access`): MinIO uses path-style URLs (`http://minio:9000/bucket/key`)
+- **Dynamic partition overwrite** (`partitionOverwriteMode` set to `dynamic`): overwrite only the partitions that a write touches
 
 {{< /alert >}}
 
@@ -876,10 +878,10 @@ In the [next article](../20240606-spark-cleanup-data/), we will use the local se
 
 - [Hadoop Cluster Deployment and Operations](../20240509-hadoop-deploy/)
 - [Deploy Multi-Node Kafka Cluster on Kubernetes with KRaft Mode](../20240602-kafka-deploy/)
-- [Use PySpark for Data Clean up](../20240606-spark-cleanup-data/)
-- [Spark DataFrame Operations](../20240607-spark-dataframe/)
-- [Submitting Spark Application](../20240608-spark-submit/)
-- [Optimizing Spark Applications](../20240609-spark-optimization/)
-- [Spark Streaming Hands On from/to Kafka](../20240609-spark-streaming/)
+- [Clean Up Dirty Data with PySpark](../20240606-spark-cleanup-data/)
+- [Spark DataFrame Operations on a Multi-Table Retail Dataset](../20240607-spark-dataframe/)
+- [Submitting a PySpark Application with spark-submit](../20240608-spark-submit/)
+- [Optimizing Spark Applications: Joins, Caching, Partitions and AQE](../20240609-spark-optimization/)
+- [Spark Structured Streaming Hands On: From Kafka to Kafka](../20240609-spark-streaming/)
 
 If you have questions about running Spark locally, on Docker or on Kubernetes, reach out to me on [LinkedIn](https://www.linkedin.com/in/nacisimsek/).
