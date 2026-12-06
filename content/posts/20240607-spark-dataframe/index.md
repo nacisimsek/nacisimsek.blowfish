@@ -28,7 +28,7 @@ In the [previous article](../20240606-spark-cleanup-data/), we cleaned a single 
 - **Date functions**: `year`, `month` and `dayofweek`, with month and day names in Turkish
 - **JDBC**: a denormalized table written to PostgreSQL
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 
@@ -664,7 +664,7 @@ GROUP BY "orderStatus";
 
 {{< /alert >}}
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Info:**
 

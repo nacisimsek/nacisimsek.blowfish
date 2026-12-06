@@ -31,7 +31,7 @@ In the [previous article](../20240608-spark-submit/), we packaged a cleaning job
 - **Adaptive Query Execution**: let Spark fix the plan at runtime
 - **A symptom to fix table**: what to try for which problem
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 
@@ -206,7 +206,7 @@ Partitions are created in three moments:
 - **When we ask for it**: `repartition(n)` or `repartition("column")`.
 - **When Spark shuffles**: a `groupBy`, a join or an `orderBy` writes its result into `spark.sql.shuffle.partitions` partitions (default `200`).
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Info:**
 
@@ -467,7 +467,7 @@ ssmerge_join_df.explain()
 
 Now each side has an `Exchange hashpartitioning(..., 200)`, which is the shuffle, and a `Sort` on the join key before the `SortMergeJoin`. The `200` is the default value of `spark.sql.shuffle.partitions`. Every `Exchange` in a plan is a candidate for tuning.
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Info:**
 

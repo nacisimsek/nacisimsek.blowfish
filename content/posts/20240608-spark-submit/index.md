@@ -28,7 +28,7 @@ In the [previous article](../20240607-spark-dataframe/), we answered business qu
 - **Shipping the module**: `--py-files` and deploy modes on a cluster
 - **A spark-submit cheat sheet**: the options you will use most
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Prerequisites:**
 
@@ -554,7 +554,7 @@ These are the options we used in this series, plus the most common ones for reso
 | `--jars` | Adds JAR files that we already have | `/opt/jars/my-udfs.jar` (example) |
 | `--files` | Copies small files, such as a config file, to each executor | `app.conf` (example) |
 
-{{< alert icon="info-circle" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
+{{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Info:**
 
