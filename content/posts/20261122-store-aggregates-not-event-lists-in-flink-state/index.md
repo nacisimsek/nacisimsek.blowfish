@@ -1,7 +1,7 @@
 ---
 title: "Store Aggregates, Not Event Lists, in Flink State"
 summary: "The same regulatory rules built twice in Apache Flink on the same bank events: one job keeps every event per key, the other keeps only the answer. Six keyed state patterns with Java code, measured with the State Processor API: 12.7 times smaller state and a job that stays calm at peak load."
-description: "Six Apache Flink keyed state patterns, naive versus optimized, with Java excerpts: MapState day buckets, a ValueState POJO with Welford statistics, broadcast rules parsed once, Flink CEP with within, one event-time timer per key and deduplication with state TTL. Measured on Flink 1.19.3 with RocksDB: 2.27 MB down to 179 KB of keyed state."
+description: "Six Apache Flink keyed state patterns, naive versus optimized, with Java excerpts: MapState day buckets, a ValueState POJO with Welford statistics, broadcast rules parsed once, one case and one timer per trade instead of Flink CEP, one event-time timer per key and deduplication with state TTL. Measured on Flink 1.19.3 with RocksDB: 2.27 MB down to 179 KB of keyed state."
 categories: ["Flink", "Streaming", "Data Engineering"]
 tags: ["tutorial", "flink", "state", "map-state", "cep", "state-processor-api", "rocksdb", "stream-processing", "kafka"]
 date: 2026-11-22
@@ -28,7 +28,7 @@ In this article, we will walk through six state patterns from that demo, each wi
 - **Pattern 1**: day buckets in `MapState` instead of a payment list
 - **Pattern 2**: one small POJO with running statistics (Welford)
 - **Pattern 3**: broadcast rules parsed once, and a name index instead of a walk over every customer
-- **Pattern 4**: Flink CEP with `within()` instead of a hand-written state machine
+- **Pattern 4**: one small case and one timer per trade, and why it replaced Flink CEP
 - **Pattern 5**: one event-time timer per key, moved forward
 - **Pattern 6**: deduplication in `MapState` with state TTL
 - **Results**: bytes per keyed state, busy time, checkpoints and latency
@@ -67,7 +67,7 @@ Here is the full map of what each profile keeps. The rest of the article goes th
 | Sanctions (Instant Payments) | raw names, rules as JSON, a walk over every customer on each list change | name hash, rules parsed once, a name index keyed by name |
 | Spoofing (MAR) | every order and trade | three small arrays, pruned on access |
 | Large exposure (CRR) | every exposure change | one number and two flags, in `ValueState` |
-| Rejected report (MiFIR, EMIR) | all events, a timer per rejection | a Flink CEP partial match |
+| Rejected report (MiFIR, EMIR) | all events, a timer per rejection | one small case and one timer per trade, cleared when done |
 | Deadlines (T+1, DORA) | 3 timers per stage, kept | 1 event-time timer per subject, moved |
 | Replays (every rule) | every id ever, scanned | two id caches with state TTL |
 
@@ -380,7 +380,7 @@ The naive job still walks every customer and normalizes each raw name again on e
 
 {{< /alert >}}
 
-## 🔀 Pattern 4: Flink CEP with within() (Rejected Report)
+## 🔀 Pattern 4: One Case and One Timer per Trade (Rejected Report)
 
 A regulator can reject (NACK) a trade report. The rule asks two questions: **was the fixed report sent in time?** and **was it rejected again right after the fix?**
 
@@ -418,65 +418,45 @@ public void onTimer(long time, OnTimerContext ctx, Collector<LifecycleMatch> out
 
 ### The optimized version
 
-The same rule is a sequence with a time limit, which is exactly what [Flink CEP](https://nightlies.apache.org/flink/flink-docs-release-1.19/docs/libs/cep/) does. Each NACK starts a partial match. A later RESUBMITTED inside the window completes it. If the window ends first, the partial match times out, and the timeout is the finding:
+The first optimized version used [Flink CEP](https://nightlies.apache.org/flink/flink-docs-release-1.19/docs/libs/cep/): the rule is a sequence with a time limit, and `within()` turns a missing correction into a timeout. The output was right. The state was not: the CEP operator keeps keyed state for **every key it has ever seen**, and it has no state TTL option. Here the key is the trade id, and trade ids never come back.
+
+I measured it: after 1,000 finished trades and a watermark 30 days later, each of the two CEP operators still held **2,000 keyed state entries**, and no timer was left that could remove them. At a bank's trade volume that is state that grows for the life of the job.
+
+The optimized job now keeps one small `Case` per trade, only while an alert can still follow, with exactly **one event-time timer**: the next NACK deadline or the end of the loop window. When nothing can follow, the case and its timer are gone:
 
 ```java
-static Pattern<BankEvent, BankEvent> notCorrected(long resubmitMs) {
-    return Pattern.<BankEvent>begin("nack", AfterMatchSkipStrategy.noSkip())
-            .where(is(EventType.REPORT_NACKED))
-            .followedBy("resubmit").where(new IterativeCondition<BankEvent>() {
-                @Override
-                public boolean filter(BankEvent e, Context<BankEvent> ctx) throws Exception {
-                    long nackTime = ctx.getEventsForPattern("nack").iterator().next().getEventTime();
-                    return e.getEventType() == EventType.REPORT_RESUBMITTED && e.getEventTime() > nackTime;
-                }
-            })
-            .within(Duration.ofMillis(resubmitMs + 1));
+/** Clears the case and its timer when no alert can follow, else keeps exactly one timer and stores the case. */
+private void store(Case c, boolean stored, TimerService timers) throws IOException {
+    if (c.isEmpty()) {
+        if (c.timer != null) {
+            timers.deleteEventTimeTimer(c.timer);
+        }
+        if (stored) {
+            cases.clear();                                  // nothing left for this trade
+        }
+        return;
+    }
+    long next = c.next(resubmitMs, loopMs);
+    if (c.timer == null || c.timer != next) {
+        if (c.timer != null) {
+            timers.deleteEventTimeTimer(c.timer);           // move the one timer, never add a second
+        }
+        timers.registerEventTimeTimer(next);
+        c.timer = next;
+    }
+    cases.update(c);
 }
 ```
 
-The timed-out matches go to a side output:
+Events behind the watermark are not dropped silently: they go to a side output and a counter metric, so late data is visible.
 
-```java
-static final class NotCorrected extends PatternProcessFunction<BankEvent, LifecycleMatch>
-        implements TimedOutPartialMatchHandler<BankEvent> {
-
-    @Override
-    public void processMatch(Map<String, List<BankEvent>> match, Context ctx, Collector<LifecycleMatch> out) {
-        // corrected in time: nothing to report
-    }
-
-    @Override
-    public void processTimedOutMatch(Map<String, List<BankEvent>> match, Context ctx) {
-        BankEvent nack = match.get("nack").get(0);
-        ctx.output(NOT_CORRECTED, LifecycleMatch.of(LifecycleMatch.NOT_CORRECTED, nack.getTradeId(),
-                nack.getEventId(), nack.getEventTime() + resubmitMs, null, nack.getAttributes().get("reason"),
-                nack.getEventId()));
-    }
-}
-
-SingleOutputStreamOperator<LifecycleMatch> corrected =
-        CEP.pattern(fresh.keyBy(Lifecycle::key), notCorrected(resubmitMs))
-           .process(new NotCorrected(resubmitMs), MATCH)
-           .uid("lifecycle-not-corrected").name("lifecycle-not-corrected");
-DataStream<LifecycleMatch> findings = corrected.getSideOutput(NOT_CORRECTED);
-```
-
-CEP keeps a partial match only until `within()` ends it. In the measured run, the report lifecycle state went from 6,128 bytes to 647 bytes.
-
-{{< alert icon="triangle-exclamation" cardColor="#ffd874" iconColor="#0f172a" textColor="#0f172a" >}}
-
-**Trap:**
-
-`within()` ends a partial match at the time of its first event plus the window, and that end is **exclusive**. If your rule says "a fix at exactly the deadline still counts", add one millisecond to the window, as the code above does.
-
-{{< /alert >}}
+The tests show what this buys: a finished case leaves no state and no timer, and over 2,000 trades at most 97 cases are open at the same time, while the alerts are the same as with CEP and as in the naive job.
 
 {{< alert icon="circle-info" cardColor="#3ae6da" iconColor="#0f172a" textColor="#0f172a" >}}
 
-**Info:**
+**When CEP still fits:**
 
-In this demo, the CEP patterns are compiled into the job. Changing CEP patterns at run time, without a restart, is not part of open source Flink 1.20. Ververica's engine offers it as [Dynamic Flink CEP](https://docs.ververica.com/docs/byoc/user-guides/developer-guide/cep/flink-cep).
+Flink CEP is a good tool when the key space is bounded (devices, accounts, instruments) or when something else cleans up old keys. For an id that never repeats, such as a trade id or an order id, a small case with one timer is the safer choice. Changing CEP patterns at run time, without a restart, is not part of open source Flink; Ververica's engine offers it as [Dynamic Flink CEP](https://docs.ververica.com/docs/byoc/user-guides/developer-guide/cep/flink-cep).
 
 {{< /alert >}}
 
@@ -588,7 +568,7 @@ All numbers come from one acceptance run and one State X-ray, with the same inpu
 
 ### Bytes per keyed state
 
-These are the serialized bytes per keyed state of the monitor job (measured before the name index of Pattern 3, which adds one small entry per customer), read from a savepoint with the State Processor API:
+These are the serialized bytes per keyed state of the monitor job (measured before the name index of Pattern 3, which adds one small entry per customer, and before the CEP replacement of Pattern 4), read from a savepoint with the State Processor API:
 
 | Keyed state | Naive | Optimized |
 |---|---:|---:|
@@ -759,7 +739,7 @@ Sort the result by bytes and look at the top ten keys of each state. A key with 
 2. "What is the total or the average?": `ValueState` of a few numbers in one POJO.
 3. "All recent items, read together": a short list in one value, pruned on every access.
 4. "Add often, read rarely": `ListState`. `add()` appends without reading the list.
-5. "This sequence within a time limit": Flink CEP, not a hand-written state machine.
+5. "This sequence within a time limit": one small case per key with one timer, cleared when done. Flink CEP when the key space is bounded.
 6. "Something is due later": one event-time timer per key, moved forward.
 
 **Avoid (the naive job does all six):**
@@ -785,7 +765,7 @@ We built the same regulatory rules twice on the same bank events and measured th
 - ✅ **Peak load**: the naive job hit 100% busy and backpressure, the optimized job stayed at 38 ms per second
 - ✅ **Checkpoints at peak**: 32.4 s down to 1.8 s, and 14.7 MB down to 307 KB
 
-None of this needed a new Flink feature. `MapState`, a POJO in `ValueState`, broadcast state, CEP, event-time timers and state TTL are all open source Flink. The change is one question per operator: what does this operator really need to know? Store that, and nothing else.
+None of this needed a new Flink feature. `MapState`, a POJO in `ValueState`, broadcast state, event-time timers and state TTL are all open source Flink. The change is one question per operator: what does this operator really need to know? Store that, and nothing else.
 
 ## 🤝 How Ververica Can Help
 
