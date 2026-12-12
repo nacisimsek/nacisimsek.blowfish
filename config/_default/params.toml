@@ -74,7 +74,11 @@ smartTOCHideUnfocusedChildren = false
   showWordCount = false
   showSummary = true
   sharingLinks = [ "linkedin", "twitter", "whatsapp", "telegram", "pinterest", "reddit", "facebook", "email"]
-  showComments = false # Cusdis is shut down; the new comment system comes in a later PR
+  showComments = false # comments are on for posts only, see cascade in content/posts/_index.md
+
+[comments]
+  # Isso comment server, self-hosted and reached through Tailscale Funnel. Empty = no comment box.
+  issoEndpoint = "https://nacis-macbook-pro-m1.tail9127b4.ts.net/"
 
 [list]
   showHero = true
