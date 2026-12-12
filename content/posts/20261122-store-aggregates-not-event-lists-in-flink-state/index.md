@@ -362,17 +362,13 @@ public void processElement(NameEvent e, ReadOnlyContext ctx, Collector<Alert> ou
 
 The cost of a list change no longer depends on the number of customers. It is one key read, about 1 ms at 10 million customers.
 
-{{< alert icon="circle-info" cardColor="#e0f2fe" iconColor="#0f172a" textColor="#0f172a" >}}
-
-**The trade-offs:**
+### The trade-offs
 
 | What you get | What it costs |
 |---|---|
 | A list change reads one key, at any number of customers | One extra record per new or renamed customer, plus one refresh per active customer per week |
 | No stop for payments and checkpoints | A second, small entry per customer (in the lab: 520 MB against 342 MB of state at 10 million customers) |
 | The same alerts as before, tested against the naive walk | Exact matches on the normalized name only. Fuzzy matching (spelling variants, transliterations) needs a search index, not a key |
-
-{{< /alert >}}
 
 The naive job still walks every customer and normalizes each raw name again on every comparison, so you can see both designs side by side.
 
