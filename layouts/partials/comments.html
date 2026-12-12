@@ -20,12 +20,25 @@ Gravatar. Endpoint: params.comments.issoEndpoint; empty means no comment box. */
       "data-isso-feed": "false",
       "data-isso-sorting": "oldest",
     };
+    // If the comment server cannot be reached (offline, or blocked by the browser), say so instead of
+    // leaving an empty space. The note goes away if the comments load later after all.
+    var note = null;
+    var fail = function () {
+      if (note || thread.querySelector(".isso-postbox")) return;
+      note = document.createElement("p");
+      note.className = "text-sm text-neutral-500 dark:text-neutral-400";
+      note.textContent = "The comments could not be loaded right now. Please try again later.";
+      thread.appendChild(note);
+    };
     var load = function () {
       var s = document.createElement("script");
       for (var k in attrs) s.setAttribute(k, attrs[k]);
       s.src = "{{ $ep }}/js/embed.min.js";
       s.async = true;
+      s.onerror = fail;
+      s.onload = function () { if (note) { note.remove(); note = null; } };
       document.body.appendChild(s);
+      setTimeout(fail, 15000);
     };
     if (!("IntersectionObserver" in window)) return load();
     var io = new IntersectionObserver(function (entries) {
