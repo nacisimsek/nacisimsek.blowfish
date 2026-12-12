@@ -141,7 +141,7 @@ td {
 /* Inline code styling inside alert boxes */
 .alert-box code {
     display: inline;         /* Keep inline code snippets inline */
-    background-color: #f0f0f0; /* Light background for inline code */
+    /* No background here: the theme's inline code colours apply (they did on the live site too) */
     padding: 0.2rem 0.4rem;  /* Small padding for readability */
     border-radius: 0.25rem;  /* Rounded corners */
     font-family: monospace;  /* Monospace font for inline code */
@@ -525,3 +525,46 @@ article .px-6.py-4 > *:last-child {
 }
 
 /* Mobile menu CSS removed - was interfering with theme functionality */
+/* Tables and the resume page container.
+   Moved here from an old copy of the theme's compiled CSS (assets/css/compiled/main.css),
+   which overrode the theme's own CSS and broke newer theme markup such as the footer menu. */
+table {
+    width: 100% !important;
+}
+
+.container {
+    width: 100%;
+    max-width: 100% !important;
+    text-align: left !important;
+    overflow-x: auto; /* wide resume tables scroll on phones instead of being cut off */
+}
+
+.container table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    text-align: left !important;
+}
+
+.container table th,
+.container table td {
+    padding: 0.5rem 1.5rem 0.75rem 0 !important; /* was 6rem on the right, which pushed the Location column out of view */
+    text-align: left !important;
+    border-bottom: 1px !important;
+}
+
+.container table th {
+    font-weight: bold !important;
+}
+
+/* The theme lets every link break anywhere (for long URLs); company and school names stay whole here */
+.container table a {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: nowrap;
+}
+
+.container table .customEntitityLogo {
+    max-width: 100px !important;
+    height: auto !important;
+}
