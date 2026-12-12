@@ -10,7 +10,6 @@ showauthor: false
 authors:
   - nacisimsek
 ---
-# Deploy Multi-Node Kafka Cluster on Kubernetes with KRaft Mode
 
 In this comprehensive guide, we'll deploy a **production-ready 3-node Apache Kafka cluster** on Kubernetes using the new **KRaft mode** (Kafka Raft), eliminating the need for Zookeeper. This setup is perfect for testing and development environments with persistent storage and external connectivity.
 

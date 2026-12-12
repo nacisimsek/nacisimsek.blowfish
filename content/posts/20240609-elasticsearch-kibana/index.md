@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Elasticsearch Indexing and Kibana Dashboard with Python
-
 In the [previous article](../20240609-airflow-nginx-minio/), Airflow copied sales files into object storage every hour. Files in a bucket are safe, but nobody can search them. A store manager wants to type "mak" and see every pasta product, and the sales team wants a chart of the sales per hour, not a CSV file with one million lines. This is where a search engine and a dashboard tool help.
 
 In this article, we will run Elasticsearch and Kibana 7.17.0 on Docker, clean a market sales file with one million lines in a Python notebook, design an index with a custom analyzer and a geo point field, and bulk index the data with the official Python client. Then we will check the index in Kibana Dev Tools and build a sales per hour chart with Kibana Lens. At the end, we will see how the same index can be filled from a PySpark DataFrame when the files get bigger.

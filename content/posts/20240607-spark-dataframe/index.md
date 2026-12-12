@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Spark DataFrame Operations on a Multi-Table Retail Dataset
-
 A sales manager rarely asks about one table. The questions sound simple: how many orders do we have, which products lose us the most money through cancellations, which month sold the most. But the answers sit in several tables: invoice lines in one file, order status in another, product names in a third. To answer them, we need to count, join, filter, group and sum, and then store the result where other teams can use it.
 
 In the [previous article](../20240606-spark-cleanup-data/), we cleaned a single dirty CSV file with PySpark. In this article, we will work with six related tables of a retail dataset and answer seven business questions with the Spark DataFrame API. We will count rows and distinct values, join tables, filter canceled orders, aggregate sales, work with dates, write the results as Parquet files, and finally build one wide table and write it to PostgreSQL over JDBC.

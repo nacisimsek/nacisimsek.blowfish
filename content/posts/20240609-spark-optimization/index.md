@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Optimizing Spark Applications: Joins, Caching, Partitions and AQE
-
 A Spark job that works is not yet a Spark job that works well. The same query can finish in a few seconds or run for minutes, and the code is often not the reason. The reason is how much data Spark moves over the network, how often it computes the same DataFrame again, and how the data is laid out on disk. Most slow jobs have one of a few causes: a shuffle that was not needed, a DataFrame that is computed again for every action, or too many or too few partitions.
 
 In the [previous article](../20240608-spark-submit/), we packaged a cleaning job as an application and ran it with `spark-submit`. In this article, we will look at the main tools to make Spark applications faster. We will read explain plans to see what Spark really does with a query, and we will compare sample timings before and after each change.

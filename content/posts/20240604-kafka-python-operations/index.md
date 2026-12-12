@@ -11,8 +11,6 @@ authors:
   - nacisimsek
 ---
 
-# Kafka Python Operations and Data Streaming
-
 In our [previous articles](../20240603-kafka-topics/), we explored Kafka topics management using CLI tools. Now it's time to dive into **Python-based Kafka operations** - the backbone of modern data streaming applications.
 
 This comprehensive guide will show you how to build robust Kafka producers and consumers in Python, work with real datasets, manage consumer groups, and implement advanced streaming patterns using the `confluent-kafka` library.

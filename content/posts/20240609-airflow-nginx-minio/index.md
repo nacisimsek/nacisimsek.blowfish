@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Apache Airflow Introduction: An Hourly Pipeline from Nginx to MinIO
-
 In the Spark articles, we started every job by hand: we ran a notebook cell, called `spark-submit` or started a streaming query. Real data platforms do not work like that. A shop system exports a new sales file every hour, a partner drops a report every night, and someone must pick up each file on time, store it in the right place, try again when the network fails, and show what happened when something goes wrong. A cron job on one server can start a script, but it does not keep a run history, it does not retry, and it does not show the logs of last Tuesday 15:00 in a web page.
 
 This is the job of a workflow orchestrator. In this article, we will build a first pipeline with Apache Airflow. An nginx web server publishes one CSV file per hour, an hourly Airflow DAG downloads the new file and uploads it to a MinIO bucket, and the Airflow UI shows every run, every retry and every log line. After the first working version, we will look at three details in the DAG that are worth fixing before a pipeline like this runs every hour for real.

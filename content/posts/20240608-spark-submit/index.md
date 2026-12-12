@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Submitting a PySpark Application with spark-submit
-
 A notebook is the best place to explore data. But a notebook is not a job. Nobody wants to open Jupyter at 3 AM to click "Run All", a scheduler cannot click buttons, and a teammate cannot test a function that lives in cell 27. At some point, the code has to become an application: a script with a clear entry point, reusable functions in a module, and one command that starts it.
 
 In the [previous article](../20240607-spark-dataframe/), we answered business questions on a retail dataset in a notebook. In this article, we will take a data cleaning job for used car classified ads, split it into a `main.py` entry point and a helper class, and run it with `spark-submit`. We will then look closely at three details that decide whether the same application also works on a cluster: which settings Spark really uses, where the master URL comes from, and where the output really goes.

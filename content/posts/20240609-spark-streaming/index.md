@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Spark Structured Streaming Hands On: From Kafka to Kafka
-
 So far in this Spark series, all our data was at rest: CSV files, JSON columns and database tables. Many systems do not wait for a nightly file. A sensor sends a reading every few seconds, a shop sends an order event the moment a customer pays, and the business wants to see the result now, not tomorrow. Kafka keeps these events, and Spark Structured Streaming lets us process them with the same DataFrame API that we used in the batch articles.
 
 In the [previous article](../20240609-spark-json-process/), we flattened nested JSON. In the Kafka articles, we [deployed a cluster](../20240602-kafka-deploy/), [managed topics](../20240603-kafka-topics/) and [wrote producers and consumers in Python](../20240604-kafka-python-operations/). In this article, we will connect the two worlds: we will stream IoT temperature readings into a Kafka topic, read them with Spark Structured Streaming, add event-time fields (year, month and day of the week), and write the enriched records as JSON to a second topic. Before Spark, we will warm up with a plain Python consumer, so we can see what Spark does for us.

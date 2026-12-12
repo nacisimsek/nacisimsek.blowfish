@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Three Fixes That Got a Shared Streaming Lab Ready for 40 Parallel Users
-
 A hands-on streaming lab is comfortable to test with one user. You click through the steps, everything is green, and the lab looks ready. Then 40 people run the same step in the same minute. Every shared component now sees 40 times the writes, the connections and the disk traffic, and the first weak spot decides how the day goes.
 
 In November I prepared a shared Apache Flink SQL lab for hands-on workshops and meetups. Before the first event, a robot played every seat at once. The first full run passed **601 of 920 checks**: 33 of 40 seats stopped at the same step. After three fixes in the shared services around Flink, the next full run passed **966 of 966 checks on 42 seats**.

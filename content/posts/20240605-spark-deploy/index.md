@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Deploy a Spark Cluster: Local, Docker and Kubernetes
-
 In the [Hadoop article](../20240509-hadoop-deploy/), we started a PySpark shell on YARN, and in the [Kafka articles](../20240602-kafka-deploy/) we built a streaming backbone. Before we clean and transform data with PySpark in the next articles, we need a place to run Spark. Spark code does not care much where it runs: the same PySpark script works on a laptop, on a standalone cluster and on Kubernetes. What changes is the master URL, the packaging and a few settings.
 
 In this article, we will deploy Spark in three ways: a local install on a Mac, a standalone cluster with a master, two workers, a client and MinIO on Docker Compose, and a PySpark application submitted to a local Kubernetes cluster. We will also look at the errors I hit on the way and how to fix them.

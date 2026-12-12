@@ -10,7 +10,6 @@ showauthor: false
 authors:
   - nacisimsek
 ---
-# Hive Partitioning and Bucketing
 
 In the [previous article](https://nacisimsek.com/posts/20240601-hive/ "Hive Setup and Operations"), we created Hive tables and observe data usage on HDFS and metadata management.
 

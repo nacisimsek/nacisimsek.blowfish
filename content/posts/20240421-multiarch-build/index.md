@@ -10,7 +10,6 @@ showauthor: false
 authors:
   - nacisimsek
 ---
-# Build Docker Images with Multiarch Support
 
 When working with the container images, you may come across an issue related to the mismatch of the platforms of the docker engine and the container image itself.
 

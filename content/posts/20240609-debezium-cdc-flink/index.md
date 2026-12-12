@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Change Data Capture (CDC) Pipeline with Debezium, Kafka, Spark and Flink
-
 In the [previous article](../20240609-elasticsearch-kibana/), we loaded a whole file into Elasticsearch in one batch. Many teams copy their database tables the same way: every night, a job reads the full table. This puts load on the database, the copy is one day old, and a row that was deleted during the day disappears without a trace.
 
 Change Data Capture (CDC) solves this. A CDC tool reads the database log and sends one event for every insert, update and delete, a moment after it happens. Each event carries the row before and after the change.
