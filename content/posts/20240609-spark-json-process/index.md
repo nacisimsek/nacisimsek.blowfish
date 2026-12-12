@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Processing Complex Nested JSON with Spark
-
 Nested JSON shows up everywhere in data engineering: an API response saved in a database column, an order event with a list of items, or a CSV export where one column holds a whole JSON array. Spark reads such a file without any problem, but a column full of JSON text is not useful yet. We cannot filter on a person's name, count people per department or join on an id while the structure is hidden inside a string.
 
 In the [previous article](../20240609-spark-optimization/), we made Spark jobs faster with better joins, caching and partitioning. In this article, we will take a movie credits file where every row holds the full cast and crew of one movie as JSON text, and turn it into two flat tables: one row per actor and one row per crew member. We will parse the JSON with an explicit schema, explode the arrays, and make sure that no movie gets lost on the way.

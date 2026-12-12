@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Store Aggregates, Not Event Lists, in Flink State
-
 Most Flink state problems do not start with a bad design decision. They start with the first version that works. We key the stream, put every event into a list, and on each new event we loop over the list and decide. The output is correct, the demo passes, and nobody looks at state again until checkpoints grow and latency drifts up.
 
 On RocksDB, every access to a growing list reads and rewrites all of it. Every checkpoint copies bytes that no rule ever reads again. The job gets a reputation for being heavy, but the cause is the state design, not Flink.

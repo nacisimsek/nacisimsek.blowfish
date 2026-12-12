@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# One Spare TaskManager Cut Flink Node Loss Catch-Up From 439 s to 29 s
-
 Every Kubernetes cluster loses a node sooner or later. A spot instance is taken back, an autoscaler drains a node, a host fails. When that node runs a Flink TaskManager, the job stops and restarts. Everyone expects that part.
 
 The part that hurts comes after the restart. While the job stands still, the input keeps arriving. When the job runs again, it has to process the backlog plus everything it replays from the last checkpoint, and it sends all of that downstream in one burst. The downtime is only the first cost.

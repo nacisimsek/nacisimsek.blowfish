@@ -10,7 +10,6 @@ showauthor: false
 authors:
   - nacisimsek
 ---
-# Hadoop Cluster Deployment and Operations
 
 In this article, we will be deploying Hadoop cluster on our local Docker environment with 1 Master (namenode & datanode) and 2 slave nodes (datanodes only) and perform data operations. We will be storing data into HDFS, and observe its operations on Hadoop UI.
 

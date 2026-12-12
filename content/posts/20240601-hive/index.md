@@ -10,7 +10,6 @@ showauthor: false
 authors:
   - nacisimsek
 ---
-# Hive Deployment and Operations
 
 In the [previous article](https://nacisimsek.com/posts/20240509-hadoop-deploy/ "Deploy Hadoop Cluster"), we deployed our Hadoop cluster on docker, accessed both HDFS and YARN UIs, and performed some simple file operations on HDFS.
 

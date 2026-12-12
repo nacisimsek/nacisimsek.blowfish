@@ -12,8 +12,6 @@ authors:
   - nacisimsek
 ---
 
-# Clean Up Dirty Data with PySpark
-
 Real data is rarely clean. A product ID has a stray symbol at the end, a price comes as `$31` instead of `31`, and the same city appears as `New York(`, `New York!` and `New York ` with a trailing space. If we load such a file as it is, every group by, join and sum gives wrong or empty results. So before any analysis, we need columns with clean values and the right data types.
 
 In the [previous article](../20240605-spark-deploy/), we deployed Spark locally, on Docker and on Kubernetes. In this article, we will use the local setup to clean a dirty store transactions file with PySpark. We will read the CSV, look at what is wrong, clean the text and price columns with `regexp_replace`, trim spaces, compare two cleaning rules on real outputs, and finish with a pipeline that matches a target schema.

@@ -10,7 +10,6 @@ showauthor: false
 authors:
   - nacisimsek
 ---
-# A Node Is Lost: How Long Until Flink and Kafka Streams Catch Up?
 
 In an earlier post I showed that one spare TaskManager brings a Flink job back after about 20 seconds when a Kubernetes node disappears, instead of more than 3 minutes. A reader asked the better question: the stop itself is rarely the expensive part. The expensive part is the lag that builds up and the catch-up burst that hits downstream services afterwards. How long did the backlog take to drain?
 

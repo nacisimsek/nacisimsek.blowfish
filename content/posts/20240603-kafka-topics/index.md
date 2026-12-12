@@ -11,8 +11,6 @@ authors:
   - nacisimsek
 ---
 
-# Kafka Topics Management and Operations
-
 In our [previous article](../20240602-kafka-deploy/), we successfully deployed a 3-node Kafka cluster on Kubernetes using KRaft mode. Now it's time to dive deep into **Kafka topics management** and explore the essential operations every data engineer should master.
 
 This comprehensive guide will cover everything from basic topic creation to advanced performance optimization, all with hands-on examples using our live Kafka cluster.
