@@ -14,5 +14,8 @@ showWordCount : false
 showSummary : false
 sharingLinks : false
 
+cascade:
+  showComments: true
+
 ---
 

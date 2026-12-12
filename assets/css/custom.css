@@ -207,58 +207,52 @@ td {
   }
 
 
-/* Light mode */
-#cusdis_thread {
-    width: 100%;
-    min-height: 600px;
+/* Isso comments: use the theme's colours in light and dark mode.
+   Isso's own CSS reads these variables; setting them on #isso-thread overrides its :root defaults. */
+#isso-thread {
+  --isso-primary-text-color: rgba(var(--color-neutral-700), 1);
+  --isso-secondary-text-color: rgba(var(--color-neutral-500), 1);
+  --isso-link-hover-color: rgba(var(--color-primary-600), 1);
+  --isso-input-outline-color: rgba(var(--color-primary-500), 1);
 }
 
-#cusdis_thread iframe {
-    width: 100% !important;
-    min-height: 600px !important;
-    border: none !important;
+#isso-thread,
+#isso-thread input,
+#isso-thread textarea,
+#isso-thread button,
+#isso-thread input[type="submit"] {
+  font-family: inherit;
 }
 
-/* Dark mode styles */
-.dark #cusdis_thread input,
-.dark #cusdis_thread textarea {
-    background-color: #1a1a1a !important;
-    color: #ffffff !important;
+.dark #isso-thread {
+  --isso-primary-text-color: rgba(var(--color-neutral-300), 1);
+  --isso-secondary-text-color: rgba(var(--color-neutral-400), 1);
+  --isso-hover-color: rgba(var(--color-neutral-200), 1);
+  --isso-link-hover-color: rgba(var(--color-primary-400), 1);
+  --isso-link-text-shadow-color: transparent;
+  --isso-box-shadow-color: rgba(0, 0, 0, 0.4);
+  --isso-input-background-color: rgba(var(--color-neutral-800), 1);
+  --isso-button-background-color: rgba(var(--color-neutral-700), 1);
+  --isso-button-hover-background-color: rgba(var(--color-neutral-600), 1);
+  --isso-button-active-background-color: rgba(var(--color-neutral-500), 1);
+  --isso-preview-border-color: rgba(var(--color-neutral-700), 1);
+  --isso-preview-background: rgba(var(--color-neutral-800), 1);
+  --isso-pre-color: rgba(var(--color-neutral-200), 1);
+  --isso-pre-background-color: rgba(var(--color-neutral-800), 1);
+  --isso-pre-border-color: rgba(var(--color-neutral-700), 1);
+  --isso-comment-divider-color: rgba(255, 255, 255, 0.1);
+  --isso-page-author-suffix-color: rgba(var(--color-neutral-200), 1);
+  --isso-target-fade-background-color: rgba(var(--color-primary-900), 1);
 }
 
-.dark #cusdis_thread input::placeholder,
-.dark #cusdis_thread textarea::placeholder {
-    color: #888888 !important;
+.dark #isso-thread input,
+.dark #isso-thread textarea {
+  color: rgba(var(--color-neutral-100), 1);
 }
 
-.dark #cusdis_thread label,
-.dark #cusdis_thread span {
-    color: #ffffff !important;
-}
-
-/* Dark mode override with complete inversion */
-/* Dark mode override with adjusted filter values */
-.dark #cusdis_thread iframe {
-    filter: invert(0.85) hue-rotate(180deg) brightness(2) contrast(0.95) saturate(1.2) !important;
-}
-
-/* Target input borders specifically */
-.dark #cusdis_thread iframe input,
-. textarea {
-    border-color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-}
-
-/* Optional: Add hover and focus states for better interaction */
-.dark #cusdis_thread iframe input:hover,
-.dark #cusdis_thread iframe textarea:hover {
-    border-color: rgba(255, 255, 255, 0.5) !important;
-}
-
-.dark #cusdis_thread iframe input:focus,
-.dark #cusdis_thread iframe textarea:focus {
-    border-color: rgba(255, 255, 255, 0.8) !important;
-    outline-color: rgba(255, 255, 255, 0.8) !important;
+.dark #isso-thread input::placeholder,
+.dark #isso-thread textarea::placeholder {
+  color: rgba(var(--color-neutral-400), 1);
 }
 
 /* Ensure spacing between all navigation items */

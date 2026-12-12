@@ -1,0 +1,38 @@
+{{- /* Isso comments (self-hosted, https://isso-comments.de). The comment box loads only when the reader
+scrolls near it, so the comment server is not contacted on every page view. No votes, no avatars, no
+Gravatar. Endpoint: params.comments.issoEndpoint; empty means no comment box. */ -}}
+{{- with site.Params.comments.issoEndpoint -}}
+{{- $ep := strings.TrimSuffix "/" . -}}
+<section id="isso-thread" data-isso-id="{{ $.RelPermalink }}" data-title="{{ $.Title }}"></section>
+<script>
+  (function () {
+    var thread = document.getElementById("isso-thread");
+    if (!thread) return;
+    var attrs = {
+      "data-isso": "{{ $ep }}/",
+      "data-isso-lang": "en",
+      "data-isso-require-author": "true",
+      "data-isso-require-email": "false",
+      "data-isso-reply-to-self": "false",
+      "data-isso-vote": "false",
+      "data-isso-avatar": "false",
+      "data-isso-gravatar": "false",
+      "data-isso-feed": "false",
+      "data-isso-sorting": "oldest",
+    };
+    var load = function () {
+      var s = document.createElement("script");
+      for (var k in attrs) s.setAttribute(k, attrs[k]);
+      s.src = "{{ $ep }}/js/embed.min.js";
+      s.async = true;
+      document.body.appendChild(s);
+    };
+    if (!("IntersectionObserver" in window)) return load();
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: "300px" });
+    io.observe(thread);
+  })();
+</script>
+<noscript><p class="text-sm">Comments need JavaScript.</p></noscript>
+{{- end -}}
