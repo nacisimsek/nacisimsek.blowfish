@@ -1,0 +1,6 @@
+{{- /* Override of the Blowfish partial. On normal posts the comment box is already shown by
+partials/related.html, right after the article and before the related posts, so it is skipped here.
+Pages that do not call related.html (for example layout: simple) still get it in the footer. */ -}}
+{{- if not (.Store.Get "commentsShown") -}}
+  {{- partial "article-comments-box.html" . -}}
+{{- end -}}
