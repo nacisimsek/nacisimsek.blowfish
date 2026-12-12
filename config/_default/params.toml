@@ -58,7 +58,7 @@ smartTOCHideUnfocusedChildren = false
   showBreadcrumbs = true
   showDraftLabel = true
   showEdit = false
-  editURL = "https://github.com/nunocoracao/homepage/tree/main/content"
+  editURL = "https://github.com/nacisimsek/nacisimsek.blowfish/tree/main/content"
   editAppendPath = true
   seriesOpened = true
   showHeadingAnchors = true
@@ -73,7 +73,7 @@ smartTOCHideUnfocusedChildren = false
   showWordCount = false
   showSummary = true
   sharingLinks = [ "linkedin", "twitter", "whatsapp", "telegram", "pinterest", "reddit", "facebook", "email"]
-  showComments = true
+  showComments = false # Cusdis is shut down; the new comment system comes in a later PR
 
 [list]
   showHero = true

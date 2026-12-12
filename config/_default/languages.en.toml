@@ -10,7 +10,7 @@ title = "Naci Simsek"
   dateFormat = "2006-01-02"
   logo = "img/NSLogoFinalBig_light.png"
   secondaryLogo = "img/NSLogoFinalBig_dark.png"
-  description = "Naci Simsek"
+  description = "Hands-on posts on Apache Flink, Kafka, Spark and stream processing by Naci Simsek, Principal Solutions Engineer at Ververica. Measured tests and step-by-step labs."
   #scopyright = "Copy, _right?_ :thinking_face:"
 
 [params.author]
