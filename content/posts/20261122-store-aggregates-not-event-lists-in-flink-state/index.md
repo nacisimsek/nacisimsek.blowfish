@@ -5,7 +5,7 @@ description: "Six Apache Flink keyed state patterns, naive versus optimized, wit
 categories: ["Flink", "Streaming", "Data Engineering"]
 tags: ["tutorial", "flink", "state", "map-state", "cep", "state-processor-api", "rocksdb", "stream-processing", "kafka"]
 date: 2026-11-22
-lastmod: 2026-12-06
+lastmod: 2026-12-12
 draft: false
 showauthor: false
 authors:
@@ -27,7 +27,7 @@ In this article, we will walk through six state patterns from that demo, each wi
 - **The demo**: two jobs, same input, same alerts, two state designs
 - **Pattern 1**: day buckets in `MapState` instead of a payment list
 - **Pattern 2**: one small POJO with running statistics (Welford)
-- **Pattern 3**: broadcast rules parsed once, not on every event
+- **Pattern 3**: broadcast rules parsed once, and a name index instead of a walk over every customer
 - **Pattern 4**: Flink CEP with `within()` instead of a hand-written state machine
 - **Pattern 5**: one event-time timer per key, moved forward
 - **Pattern 6**: deduplication in `MapState` with state TTL
@@ -64,7 +64,7 @@ Here is the full map of what each profile keeps. The rest of the article goes th
 |---|---|---|
 | Structuring (AMLR) | every payment, full event | count and sum per day, in `MapState` |
 | Behaviour drift, ML score (AMLR) | every payment, scanned again | count, mean, variance, in one POJO |
-| Sanctions (Instant Payments) | raw names, rules as JSON | name hash, rules parsed once, in broadcast state |
+| Sanctions (Instant Payments) | raw names, rules as JSON, a walk over every customer on each list change | name hash, rules parsed once, a name index keyed by name |
 | Spoofing (MAR) | every order and trade | three small arrays, pruned on access |
 | Large exposure (CRR) | every exposure change | one number and two flags, in `ValueState` |
 | Rejected report (MiFIR, EMIR) | all events, a timer per rejection | a Flink CEP partial match |
@@ -310,27 +310,73 @@ public void processBroadcastElement(String json, Context ctx, Collector<Alert> o
 }
 ```
 
-The sanctions rule also needs the other direction: when a new name is added to the list, which of my customers match it? The optimized job keeps a 64-bit hash of the customer name, and visits all customers of this parallel instance with `applyToKeyedState`:
+The sanctions rule also needs the other direction: when a new name is added to the list, which of my customers match it? The first version of the optimized job answered it with `applyToKeyedState`, which visits every customer of the parallel instance:
 
 ```java
-void rescreen(Context ctx, RuleRow entry, List<RuleRow> listRules, Collector<Alert> out) throws Exception {
-    long wanted = Names.hash64(entry.getName());
-    ctx.applyToKeyedState(customerDescriptor, (customerId, state) -> {
-        Customer known = state.value();
-        if (known != null && known.nameHash == wanted) {         // two longs, not two strings
-            rescreened(ctx, listRules, customerId, entry, known.lastPaymentTime, out);
-        }
-    });
+// First version: on every new list entry, visit every customer key of this subtask
+ctx.applyToKeyedState(customerDescriptor, (customerId, state) -> {
+    Customer known = state.value();
+    if (known != null && known.nameHash == wanted) {
+        rescreened(ctx, listRules, customerId, entry, known.lastPaymentTime, out);
+    }
+});
+```
+
+At demo size this is invisible. At bank size it is not. The walk runs on the task thread, so the subtask processes no payments and no checkpoint barrier until it ends. I measured it on RocksDB with the same customer state:
+
+| Customers per job | Parallelism | One new list entry |
+|---|---|---|
+| 1 million | 1 | 4.4 to 6.9 s stop |
+| 10 million | 1 | 63 s stop |
+| 10 million | 4 | 19 to 24 s stop, on all four subtasks at once |
+| 10 million, name index (below) | 1 | **1 ms** |
+
+Payments wait for the whole stop (their p99 equals the walk time), and a checkpoint that starts during the walk takes as long as the walk. A list update with 100 entries pays it 100 times.
+
+### The fix: a name index, keyed by the name
+
+The optimized job now keys sanctions screening by the **hash of the normalized name**. Customers and list entries meet at the key of their name, so both directions read one key:
+
+- The customer branch sends one small record when a customer pays under a name for the first time or under a new name (and a refresh once a week, so the index entry expires together with the customer state).
+- List entries are keyed by their name. A small operator keyed by entry id remembers each entry's last name, so a delete, a disabled entry or a renamed entry also reaches the key of the old name.
+- The index operator keeps, per name, the customers and the list entries with that name:
+
+```java
+// Keyed by Names.hash64(name): customers and list entries of ONE name
+public void processElement(NameEvent e, ReadOnlyContext ctx, Collector<Alert> out) throws Exception {
+    switch (e.kind) {
+        case NameEvent.CUSTOMER:                  // a customer pays under this name for the first time
+            customers.put(e.id, e.eventTime);
+            for (RuleRow entry : entries.values()) {   // the entries of this name only
+                match(rules, e.id, entry, e.eventTime, e.producedAt, List.of(e.eventId), out);
+            }
+            break;
+        case NameEvent.ENTRY:                     // a new list entry with this name
+            entries.put(e.id, e.entry);
+            rescreen(ctx, e.entry, out);           // the customers of this name only
+            break;
+        // LEFT, REFRESH and ENTRY_GONE keep both maps current
+    }
 }
 ```
 
-The naive job runs the same loop over the raw names and normalizes each name again on every comparison.
+The cost of a list change no longer depends on the number of customers. It is one key read, about 1 ms at 10 million customers.
+
+### The trade-offs
+
+| What you get | What it costs |
+|---|---|
+| A list change reads one key, at any number of customers | One extra record per new or renamed customer, plus one refresh per active customer per week |
+| No stop for payments and checkpoints | A second, small entry per customer (in the lab: 520 MB against 342 MB of state at 10 million customers) |
+| The same alerts as before, tested against the naive walk | Exact matches on the normalized name only. Fuzzy matching (spelling variants, transliterations) needs a search index, not a key |
+
+The naive job still walks every customer and normalizes each raw name again on every comparison, so you can see both designs side by side.
 
 {{< alert icon="triangle-exclamation" cardColor="#ffd874" iconColor="#0f172a" textColor="#0f172a" >}}
 
 **Important:**
 
-`applyToKeyedState` visits **every key** of the operator instance. Use it for rare events, such as a sanctions list change. Never call it for each normal event.
+`applyToKeyedState` visits **every key** of the operator instance on the task thread. Its cost is the number of keys per subtask times a few microseconds. Before you use it, multiply by your production key count, not by the demo's. When a rare event must find "the keys that match X", key a second operator by X instead.
 
 {{< /alert >}}
 
@@ -542,7 +588,7 @@ All numbers come from one acceptance run and one State X-ray, with the same inpu
 
 ### Bytes per keyed state
 
-These are the serialized bytes per keyed state of the monitor job, read from a savepoint with the State Processor API:
+These are the serialized bytes per keyed state of the monitor job (measured before the name index of Pattern 3, which adds one small entry per customer), read from a savepoint with the State Processor API:
 
 | Keyed state | Naive | Optimized |
 |---|---:|---:|
