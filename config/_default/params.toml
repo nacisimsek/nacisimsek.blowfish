@@ -17,6 +17,7 @@ mainSections = ["posts"]#, "suggestions"]
 disableImageOptimization = true
 disableTextInHeader = true
 backgroundImageWidth = 1200
+thumbnailAspectRatio = "2.38" # card images match the 2000x840 cover cards, so cover text is not cut off
 
 defaultFeaturedImage = "img/background.jpg"
 defaultBackgroundImage = "img/background.jpg"

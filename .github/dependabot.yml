@@ -1,0 +1,12 @@
+# Weekly pull requests when the Blowfish theme or a GitHub Action has a new release.
+# Each one is reviewed and merged by hand; nothing updates the site on its own.
+version: 2
+updates:
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

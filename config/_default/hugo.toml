@@ -31,8 +31,16 @@ buildFuture = false
   filename = 'sitemap.xml'
   priority = 0.5
 
+[outputFormats]
+  # llms.txt: a plain-text list of all posts with a one-line summary each, for AI assistants (https://llmstxt.org/)
+  [outputFormats.llms]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "llms"]
 
 [related]
   includeNewer = true
