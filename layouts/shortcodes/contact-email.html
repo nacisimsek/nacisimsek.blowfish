@@ -1,0 +1,9 @@
+{{- /* The site's contact email link, taken from the email entry of params.author.links, hidden from bots the
+same way as the theme's own email links (base64 in data-email, decoded by the theme's email.js on click). */ -}}
+{{- $addr := "" -}}
+{{- range site.Params.author.links -}}{{- with .email -}}{{- $addr = . -}}{{- end -}}{{- end -}}
+{{- if not $addr -}}{{- errorf "contact-email: no email entry in params.author.links" -}}{{- end -}}
+<a class="email-link" href="#" data-email="{{ $addr | base64Encode }}"{{ with .Get "subject" }} data-subject="{{ . }}"{{ end }}>
+  {{- .Get "text" | default "email" -}}
+</a>
+{{- /**/ -}}
